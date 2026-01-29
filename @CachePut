@@ -1,0 +1,10 @@
+@CachePut is a Spring caching annotation used to update the cache every time a method runs.
+
+How it works
+The method always executes (no cache skip).
+After execution, the returned value is stored/updated in the cache.
+Commonly used for update or save operations.
+
+Why use it
+Keeps cache in sync with the database.
+Ensures the latest data is available immediately

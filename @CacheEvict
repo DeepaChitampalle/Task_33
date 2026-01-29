@@ -1,0 +1,10 @@
+@CacheEvict is a Spring caching annotation used to remove data from the cache.
+It helps prevent stale or outdated data from being served after delete or update operations.
+
+How it works
+When the annotated method is executed, one or more cache entries are removed.
+The method always executes, and the cache is cleared before or after execution (configurable).
+
+Why use it
+Ensures cache consistency when data is deleted or no longer valid.
+Prevents users from seeing old data that no longer exists in the database.

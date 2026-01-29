@@ -1,0 +1,10 @@
+@EnableCaching in Spring
+In Spring, caching is annotation-driven, meaning you can simply add annotations to
+our methods to enable caching behavior.
+@EnableCaching:
+This activates Spring’s cache management in your application.
+It tells Spring to look for cache-related annotations like:
+
+@Cacheable → For reading and caching results
+@CachePut → For updating cache without affecting method execution
+@CacheEvict → For removing entries from cache

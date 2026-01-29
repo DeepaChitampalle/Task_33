@@ -1,0 +1,29 @@
+Caching:
+Caching is essentially storing data temporarily so that the application can access it faster
+the next time it’s needed.
+1.In-memory cache vs Distributed cache
+In-memory cache: The cache is stored within the application memory (RAM).
+ Example: ConcurrentHashMap or Caffeine.
+Pros: Very fast
+Cons: Limited by memory of a single instance, not shared across multiple app servers
+
+2.Distributed cache: The cache is stored outside the application, in a separate system that multiple app
+servers can access. Example: Redis, Memcached
+Pros: Shared across servers, scalable
+Cons: Slightly slower than in-memory cache because of network calls
+Read-through and Write-through caching
+Read-through: Application requests data from cache first; if cache miss occurs, data is read from database
+and automatically updated in cache.
+Write-through: When the application writes data to the database, the cache is automatically updated as well.
+Ensures cache always has fresh data.
+
+3.Cache hit and cache miss
+Cache hit: Requested data is found in the cache → very fast response
+Cache miss: Requested data is not in the cache → fetch from database, update cache
+
+4.TTL (Time To Live) and eviction policies
+TTL: The duration after which cached data expires automatically.
+Eviction policies: Rules to remove old/unused cache entries when space is limited. Common policies:
+LRU (Least Recently Used): Remove the least recently used item
+LFU (Least Frequently Used): Remove the item used least often
+FIFO (First In First Out): Remove the oldest item

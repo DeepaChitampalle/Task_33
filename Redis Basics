@@ -1,0 +1,46 @@
+Redis Basics (Theory)
+
+Redis (Remote Dictionary Server) is an in-memory data structure store commonly used as a cache, database, and message broker.
+Because data is stored in RAM, Redis provides very fast read and write operations, making it ideal for high-performance applications.
+
+1. Key–Value Based Storage
+Redis stores data in key–value pairs.
+Keys are strings, and values can be different data types such as:
+Strings
+Lists
+Sets
+Hashes
+Sorted Sets
+
+
+2. Persistence and Replication
+Even though Redis is in-memory, it does not lose data easily because it supports persistence.
+Persistence
+Redis can save data to disk using:
+RDB (Redis Database Backup) → Takes snapshots at intervals
+AOF (Append Only File) → Logs every write operation
+This ensures data can be recovered after a restart.
+
+Replication
+Redis supports master–replica architecture.
+Data from the master node is automatically copied to replica nodes.
+
+Benefits:
+High availability
+Load balancing
+Fault tolerance
+
+
+3. Redis as a Spring Cache Provider
+In Spring Boot, Redis is commonly used as a distributed cache provider.
+Spring provides abstraction via Spring Cache.
+Redis acts as the backend cache storage.
+Supports caching annotations:
+@Cacheable
+@CachePut
+@CacheEvict
+
+Advantages of Redis with Spring:
+Shared cache across multiple application instances
+Faster performance than database calls
+Scalable and production-ready

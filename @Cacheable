@@ -1,0 +1,17 @@
+@Cacheable is a Spring annotation used to store the result of a method in a cache.
+
+How it works:
+1.First method call (cache miss):
+The method executes normally.
+The result is stored in the cache.
+
+2.Subsequent calls with the same parameters (cache hit):
+The method is not executed again.
+The result is retrieved directly from the cache.
+This improves performance by avoiding repeated expensive operations like database calls.
+
+Key Properties of @Cacheable
+value or cacheNames → Name of the cache where the result will be stored.
+key → Specifies a custom key for storing the cache. If not provided, Spring generates a key based on method parameters.
+condition → Only cache results if a certain condition is true.
+unless → Cache the result unless a condition is true (used to prevent caching certain results).
